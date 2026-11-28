@@ -1,0 +1,151 @@
+package com.klu.Security;
+
+import com.klu.config.SecurityConfig;
+import com.klu.controller.OrderController;
+import com.klu.entity.Order;
+import com.klu.security.JwtUtil;
+import com.klu.service.OrderService;
+
+import io.jsonwebtoken.Claims;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest(OrderController.class)
+@Import({SecurityConfig.class, JwtAuthenticationFilter.class})
+class OrderSecurityTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private OrderService orderService;
+
+    @MockitoBean
+    private JwtUtil jwtUtil;
+
+    // Create a valid mock JWT token
+    private void mockValidToken(String token, String role) {
+
+        Claims claims = mock(Claims.class);
+
+        when(jwtUtil.extractClaims(token)).thenReturn(claims);
+
+        when(claims.getSubject())
+                .thenReturn("test@gmail.com");
+
+        when(claims.get("role", String.class))
+                .thenReturn(role);
+    }
+
+    // 1. CUSTOMER can place an order
+    @Test
+    void customerCanPlaceOrder() throws Exception {
+
+        mockValidToken("customer-token", "CUSTOMER");
+
+        mockMvc.perform(post("/orders")
+                .header("Authorization", "Bearer customer-token")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"medicineId\":1,\"quantity\":2}"))
+                .andExpect(status().isOk());
+
+        verify(orderService, times(1))
+                .createOrder(any(Order.class),
+                        eq("Bearer customer-token"));
+    }
+
+    // 2. PHARMACY cannot place an order
+    @Test
+    void pharmacyCannotPlaceOrder() throws Exception {
+
+        mockValidToken("pharmacy-token", "PHARMACY");
+
+        mockMvc.perform(post("/orders")
+                .header("Authorization", "Bearer pharmacy-token")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"medicineId\":1,\"quantity\":2}"))
+                .andExpect(status().isForbidden());
+
+        verify(orderService, never())
+                .createOrder(any(Order.class), anyString());
+    }
+
+    // 3. PHARMACY can view all orders
+    @Test
+    void pharmacyCanViewAllOrders() throws Exception {
+
+        mockValidToken("pharmacy-token", "PHARMACY");
+
+        when(orderService.getAllOrders()).thenReturn(java.util.List.of());
+
+        mockMvc.perform(get("/orders")
+                .header("Authorization", "Bearer pharmacy-token"))
+                .andExpect(status().isOk());
+
+        verify(orderService, times(1)).getAllOrders();
+    }
+
+    // 4. CUSTOMER cannot view all orders
+    @Test
+    void customerCannotViewAllOrders() throws Exception {
+
+        mockValidToken("customer-token", "CUSTOMER");
+
+        mockMvc.perform(get("/orders")
+                .header("Authorization", "Bearer customer-token"))
+                .andExpect(status().isForbidden());
+
+        verify(orderService, never()).getAllOrders();
+    }
+
+    // 5. CUSTOMER can view their own orders
+    @Test
+    void customerCanViewMyOrders() throws Exception {
+
+        mockValidToken("customer-token", "CUSTOMER");
+
+        when(orderService.getMyOrders("Bearer customer-token"))
+                .thenReturn(java.util.List.of());
+
+        mockMvc.perform(get("/orders/my-orders")
+                .header("Authorization", "Bearer customer-token"))
+                .andExpect(status().isOk());
+
+        verify(orderService, times(1))
+                .getMyOrders("Bearer customer-token");
+    }
+
+    // 6. Request without JWT token
+    @Test
+    void requestWithoutTokenIsRejected() throws Exception {
+
+        mockMvc.perform(get("/orders/my-orders"))
+                .andExpect(status().isForbidden());
+
+        verify(orderService, never()).getMyOrders(anyString());
+    }
+
+    // 7. Request with invalid JWT token
+    @Test
+    void invalidTokenReturnsUnauthorized() throws Exception {
+
+        when(jwtUtil.extractClaims("invalid-token"))
+                .thenThrow(new RuntimeException("Invalid JWT"));
+
+        mockMvc.perform(get("/orders/my-orders")
+                .header("Authorization", "Bearer invalid-token"))
+                .andExpect(status().isUnauthorized());
+
+        verify(orderService, never()).getMyOrders(anyString());
+    }
+}

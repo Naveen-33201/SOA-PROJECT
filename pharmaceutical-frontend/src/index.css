@@ -1,0 +1,80 @@
+:root {
+  font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #17374a;
+  background: #f7fafb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  --navy: #143b52;
+  --blue: #1677a5;
+  --blue-dark: #11688f;
+  --teal: #18a798;
+  --ink: #17374a;
+  --muted: #718693;
+  --pale: #f4f8fa;
+  --border: #e4edf0;
+  --soft-shadow: 0 12px 32px rgba(27, 66, 83, 0.075);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f7fafb;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+h1, h2, h3, h4, p { margin-top: 0; }
+
+.btn {
+  --bs-btn-font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: -.01em;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1677a5;
+  --bs-btn-border-color: #1677a5;
+  --bs-btn-hover-bg: #11688f;
+  --bs-btn-hover-border-color: #11688f;
+  --bs-btn-active-bg: #11688f;
+  --bs-btn-active-border-color: #11688f;
+  --bs-btn-disabled-bg: #91b9ca;
+  --bs-btn-disabled-border-color: #91b9ca;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #1677a5;
+  --bs-btn-border-color: #b6d2de;
+  --bs-btn-hover-bg: #1677a5;
+  --bs-btn-hover-border-color: #1677a5;
+}
+
+.form-control, .form-select {
+  border-color: #dce7eb;
+  color: #17374a;
+  box-shadow: none !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #79b9cc;
+  box-shadow: 0 0 0 .2rem rgba(22, 119, 165, .12) !important;
+}
+
+#root { min-height: 100vh; }
+
+::selection { color: #fff; background: #1685a7; }
