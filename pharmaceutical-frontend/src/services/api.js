@@ -1,7 +1,8 @@
+
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'http://localhost:8090'),
+  baseURL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'https://soa-project-3.onrender.com'),
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -22,7 +23,7 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   if (typeof data?.message === 'string') return data.message
   if (typeof data?.error === 'string') return data.error
   if (error?.message === 'Network Error') {
-    return 'Unable to reach the API Gateway. Check that the backend is running on port 8090.'
+    return 'Unable to reach the API Gateway. Please check whether the backend is running.'
   }
   return fallback
 }
