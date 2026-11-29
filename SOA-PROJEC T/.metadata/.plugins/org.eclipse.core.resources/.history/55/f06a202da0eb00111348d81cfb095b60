@@ -1,0 +1,29 @@
+spring.application.name=SOA-Pharmaceutical-Project-Orderservice
+
+server.port=${PORT:8082}
+
+# PostgreSQL
+# PostgreSQL - Render
+spring.datasource.url=jdbc:postgresql://dpg-dc5l528u01pc7395qimg-a:5432/medicine_db_pq03
+spring.datasource.username=medicine_user
+spring.datasource.password=DiqARPmjsY90yiJY5R33E6i57YvuXbqU
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Eureka
+eureka.client.service-url.defaultZone=https://soa-project-1.onrender.com/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+eureka.instance.prefer-ip-address=true
+eureka.instance.instance-id=${spring.application.name}:${server.port}
+
+# JWT
+jwt.secret=mysecretkeymysecretkeymysecretkeymysecretkey
+jwt.expiration=3600000
+# JWT
+# Spring Security Debug
+logging.level.org.springframework.security=DEBUG

@@ -315,3 +315,23 @@
 2026-11-28 12:59:18.421: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-11-28 12:59:18.421: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-11-28 22:00:16.650: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 02:43:04.069: [INFO] CurrentProfilePath: C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-29 02:43:04.069: [INFO] Profiles total count: 1
+2026-11-29 02:43:04.069: [INFO] Profile: name=Profile 1 path=C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T12:36:40.820Z
+2026-11-29 02:43:04.069: [INFO] LastUsedProfileDir: C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-29 02:43:04.069: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T12:36:40.820Z
+2026-11-29 02:43:04.069: [INFO] OnDoneLoading sync enabled: 0
+2026-11-29 02:43:04.069: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 02:43:04.069: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 02:43:04.069: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 02:43:08.930: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 02:51:45.053: [INFO] CurrentProfilePath: C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-29 02:51:45.053: [INFO] Profiles total count: 1
+2026-11-29 02:51:45.053: [INFO] Profile: name=Profile 1 path=C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-29T02:43:06.639Z
+2026-11-29 02:51:45.053: [INFO] LastUsedProfileDir: C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-29 02:51:45.053: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\HP\OneDrive\Attachments\Desktop\SOA-FINALPROJECT\Medicine-ManagementSystem\SOA-PROJEC T\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-29T02:43:06.639Z
+2026-11-29 02:51:45.053: [INFO] OnDoneLoading sync enabled: 0
+2026-11-29 02:51:45.053: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 02:51:45.053: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 02:51:45.053: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 03:21:50.007: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
